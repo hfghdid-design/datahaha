@@ -1,145 +1,547 @@
 
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đổi chữ tin nhắn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN PHÁT - Website doanh nghiệp</title>
+
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
-  padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #263445;
+    line-height: 1.6;
 }
+
 .container {
-  max-width: 600px;
-  margin: auto;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
 }
-input, button {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  box-sizing: border-box;
-  border-radius: 8px;
+
+/* HEADER */
+header {
+    background: #123b5d;
+    color: white;
+    padding: 18px 0;
 }
-button {
-  background: #20ce58;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-canvas {
-  width: 100%;
-  margin-top: 15px;
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #f2c66d;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f2c66d;
+}
+
+/* BANNER */
+.banner {
+    background: linear-gradient(120deg, #123b5d, #187c80);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.banner h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e9b65c;
+    color: #123b5d;
+    padding: 12px 25px;
+    margin-top: 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTION */
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #123b5d;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.bg-light {
+    background: #f3f6f8;
+}
+
+/* GIỚI THIỆU */
+.about {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.about img {
+    width: 45%;
+    border-radius: 12px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h3 {
+    color: #187c80;
+    margin-bottom: 15px;
+}
+
+/* SẢN PHẨM */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000015;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product h3 {
+    color: #123b5d;
+    margin: 15px;
+}
+
+.product p {
+    padding: 0 15px;
+}
+
+/* TIN TỨC */
+.news {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.news-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.news-item h3 {
+    color: #187c80;
+    margin-bottom: 12px;
+}
+
+/* KHÁCH HÀNG */
+.testimonial {
+    background: #123b5d;
+    color: white;
+    text-align: center;
+}
+
+.testimonial h2 {
+    margin-bottom: 25px;
+}
+
+.testimonial p {
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* ĐỐI TÁC */
+.partners {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.partner {
+    padding: 25px 35px;
+    background: #f3f6f8;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #187c80;
+}
+
+/* LIÊN HỆ */
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+form textarea {
+    height: 120px;
+}
+
+form button {
+    background: #187c80;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #0b2a43;
+    color: white;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .about,
+    .contact {
+        display: block;
+    }
+
+    .about img {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .products,
+    .news {
+        grid-template-columns: 1fr;
+    }
+
+    .contact form {
+        margin-top: 25px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="container">
-<h2>Đổi nội dung tin nhắn</h2>
 
-<label>Chọn ảnh gốc:</label>
-<input type="file" id="file" accept="image/*">
+<!-- HEADER - MENU -->
+<header>
+<div class="container header-content">
 
-<label>Nội dung mới:</label>
-<input type="text" id="message" value="abcxyz">
+    <div class="logo">AN PHÁT</div>
 
-<label>Cỡ chữ:</label>
-<input type="range" id="fontSize"
-min="16" max="48" value="31">
+    <nav>
+        <a href="#trangchu">Trang chủ</a>
+        <a href="#gioithieu">Giới thiệu</a>
+        <a href="#sanpham">Sản phẩm</a>
+        <a href="#tintuc">Tin tức</a>
+        <a href="#lienhe">Liên hệ</a>
+    </nav>
 
-<label>Độ rộng bong bóng:</label>
-<input type="range" id="bubbleWidth"
-min="90" max="240" value="126">
+</div>
+</header>
 
-<button onclick="downloadImage()">
-Tải ảnh đã chỉnh sửa
-</button>
-
-<canvas id="canvas"></canvas>
+<!-- TRANG CHỦ -->
+<div class="banner" id="trangchu">
+    <h1>CHÀO MỪNG ĐẾN VỚI AN PHÁT</h1>
+    <p>Chất lượng tạo dựng niềm tin - Đồng hành cùng phát triển</p>
+    <a href="#gioithieu" class="btn">Tìm hiểu thêm</a>
 </div>
 
+<!-- GIỚI THIỆU CÔNG TY -->
+<section id="gioithieu">
+<div class="container">
+
+    <h2 class="section-title">GIỚI THIỆU CÔNG TY</h2>
+
+    <div class="about">
+
+        <img src="https://placehold.co/600x400/dae8ee/123b5d?text=AN+PHAT"
+             alt="Hình ảnh công ty An Phát">
+
+        <div class="about-content">
+            <h3>Chào mừng đến với An Phát</h3>
+
+            <p>
+                An Phát là doanh nghiệp hoạt động với mục tiêu
+                cung cấp sản phẩm và dịch vụ chất lượng,
+                đáp ứng nhu cầu của khách hàng.
+            </p>
+
+            <br>
+
+            <p>
+                Chúng tôi luôn đặt uy tín, chất lượng và sự
+                hài lòng của khách hàng lên hàng đầu.
+            </p>
+
+            <br>
+
+            <a href="#lienhe" class="btn">Liên hệ với chúng tôi</a>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- SẢN PHẨM -->
+<section id="sanpham" class="bg-light">
+<div class="container">
+
+    <h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://placehold.co/400x250/e1eeee/123b5d?text=San+pham+1"
+                 alt="Sản phẩm 1">
+            <h3>Sản phẩm số 1</h3>
+            <p>Sản phẩm chất lượng, đáp ứng nhu cầu khách hàng.</p>
+            <a href="#lienhe" class="btn">Chi tiết</a>
+        </div>
+
+        <div class="product">
+            <img src="https://placehold.co/400x250/e1eeee/123b5d?text=San+pham+2"
+                 alt="Sản phẩm 2">
+            <h3>Sản phẩm số 2</h3>
+            <p>Giải pháp phù hợp cho cá nhân và doanh nghiệp.</p>
+            <a href="#lienhe" class="btn">Chi tiết</a>
+        </div>
+
+        <div class="product">
+            <img src="https://placehold.co/400x250/e1eeee/123b5d?text=San+pham+3"
+                 alt="Sản phẩm 3">
+            <h3>Sản phẩm số 3</h3>
+            <p>Chất lượng tốt, giá cả hợp lý.</p>
+            <a href="#lienhe" class="btn">Chi tiết</a>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- TIN TỨC -->
+<section id="tintuc">
+<div class="container">
+
+    <h2 class="section-title">TIN TỨC MỚI NHẤT</h2>
+
+    <div class="news">
+
+        <div class="news-item">
+            <h3>Tin tức số 1</h3>
+            <p>
+                An Phát cập nhật những sản phẩm và dịch vụ
+                mới nhất đến khách hàng.
+            </p>
+        </div>
+
+        <div class="news-item">
+            <h3>Tin tức số 2</h3>
+            <p>
+                Những hoạt động nổi bật và thông tin
+                mới từ doanh nghiệp.
+            </p>
+        </div>
+
+        <div class="news-item">
+            <h3>Tin tuyển dụng</h3>
+            <p>
+                An Phát chào đón các ứng viên có năng lực
+                tham gia vào đội ngũ công ty.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- KHÁCH HÀNG NÓI VỀ CHÚNG TÔI -->
+<section class="testimonial">
+<div class="container">
+
+    <h2>KHÁCH HÀNG NÓI VỀ CHÚNG TÔI</h2>
+
+    <p>
+        "An Phát luôn mang đến sản phẩm chất lượng
+        và dịch vụ hỗ trợ tận tình."
+    </p>
+
+    <br>
+    <strong>— Khách hàng của An Phát</strong>
+
+</div>
+</section>
+
+<!-- ĐỐI TÁC -->
+<section>
+<div class="container">
+
+    <h2 class="section-title">ĐỐI TÁC CỦA CHÚNG TÔI</h2>
+
+    <div class="partners">
+        <div class="partner">ĐỐI TÁC 01</div>
+        <div class="partner">ĐỐI TÁC 02</div>
+        <div class="partner">ĐỐI TÁC 03</div>
+        <div class="partner">ĐỐI TÁC 04</div>
+    </div>
+
+</div>
+</section>
+
+<!-- LIÊN HỆ -->
+<section id="lienhe" class="bg-light">
+<div class="container">
+
+    <h2 class="section-title">LIÊN HỆ VỚI CHÚNG TÔI</h2>
+
+    <div class="contact">
+
+        <div class="contact-info">
+            <h3>Thông tin liên hệ</h3>
+
+            <br>
+
+            <p><b>Tên công ty:</b> Công ty TNHH An Phát</p>
+
+            <p><b>Địa chỉ:</b> TP. Hồ Chí Minh</p>
+
+            <p><b>Email:</b> hello@anphat.vn</p>
+
+            <p><b>Điện thoại:</b> 0900 000 000</p>
+
+        </div>
+
+        <div>
+            <h3>Gửi thông tin cho chúng tôi</h3>
+
+            <form id="contactForm">
+
+                <input type="text"
+                       placeholder="Họ và tên"
+                       required>
+
+                <input type="email"
+                       placeholder="Địa chỉ email"
+                       required>
+
+                <input type="tel"
+                       placeholder="Số điện thoại">
+
+                <textarea placeholder="Nội dung liên hệ"></textarea>
+
+                <button type="submit">GỬI LIÊN HỆ</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+    <h2>AN PHÁT</h2>
+
+    <p>Chất lượng tạo dựng niềm tin</p>
+
+    <p>Địa chỉ: TP. Hồ Chí Minh</p>
+
+    <p>Email: hello@anphat.vn</p>
+
+    <p>Điện thoại: 0900 000 000</p>
+
+    <hr style="margin:20px 0;opacity:.3">
+
+    <p>© 2026 AN PHÁT. All Rights Reserved.</p>
+
+</div>
+</footer>
+
 <script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-const img = new Image();
-let loaded = false;
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-document.getElementById("file").onchange = function(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+    alert("Cảm ơn bạn đã liên hệ với An Phát!");
 
-  img.onload = () => {
-    loaded = true;
-    draw();
-  };
-  img.src = URL.createObjectURL(file);
-};
-
-function draw() {
-  if (!loaded) return;
-
-  canvas.width = img.width;
-  canvas.height = img.height;
-  ctx.drawImage(img, 0, 0);
-
-  const sx = canvas.width / 832;
-  const sy = canvas.height / 1808;
-
-  const text = document.getElementById("message").value;
-  const size = Number(document.getElementById("fontSize").value) * sx;
-  const bubbleWidth = Number(document.getElementById("bubbleWidth").value) * sx;
-
-  const right = 795 * sx;
-  const height = 83 * sy;
-  const width = Math.max(bubbleWidth, size * text.length * 0.6 + 36 * sx);
-  const x = right - width;
-  const y = 434 * sy - height / 2;
-
-  // Bong bóng xanh
-  ctx.fillStyle = "#27d653";
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, 42 * sx);
-  ctx.fill();
-
-  // Đuôi bong bóng
-  ctx.beginPath();
-  ctx.moveTo(x + width - 45*sx, y + height - 5*sy);
-  ctx.quadraticCurveTo(
-    x + width - 25*sx, y + height + 15*sy,
-    x + width - 16*sx, y + height + 14*sy
-  );
-  ctx.quadraticCurveTo(
-    x + width - 22*sx, y + height + 1*sy,
-    x + width - 10*sx, y + height - 8*sy
-  );
-  ctx.fill();
-
-  // Chữ
-  ctx.fillStyle = "#fff";
-  ctx.font = `400 ${size}px -apple-system, BlinkMacSystemFont, Arial, sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(text, x + width/2, y + height/2);
-}
-
-["message", "fontSize", "bubbleWidth"].forEach(id => {
-  document.getElementById(id).addEventListener("input", draw);
+    this.reset();
 });
-
-function downloadImage() {
-  if (!loaded) {
-    alert("Hãy chọn ảnh trước!");
-    return;
-  }
-
-  const a = document.createElement("a");
-  a.download = "anh-moi.png";
-  a.href = canvas.toDataURL("image/png");
-  a.click();
-}
 </script>
+
 </body>
 </html>
